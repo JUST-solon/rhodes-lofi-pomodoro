@@ -1,0 +1,2231 @@
+/* ==================== AUTHENTIC LOCAL ARKNIGHTS TYPOGRAPHY (ZERO CDN STALL) ==================== */
+/* AK-Bender: angular geometric-tech twin of Arknights' signature Bender UI font */
+@font-face {
+  font-family: 'AK-Bender';
+  src: url('/fonts/ChakraPetch-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AK-Bender';
+  src: url('/fonts/ChakraPetch-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AK-Bender';
+  src: url('/fonts/ChakraPetch-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* AK-DIN: tall condensed industrial font for Arknights timers, LV badges & card watermarks */
+@font-face {
+  font-family: 'AK-DIN';
+  src: url('/fonts/Oswald-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AK-DIN';
+  src: url('/fonts/Oswald-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-ak-sans: 'AK-Bender', 'Noto Sans SC', 'DengXian', 'Microsoft YaHei', sans-serif;
+  --font-ak-serif: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', serif;
+  --font-ak-tech: 'AK-Bender', 'Bahnschrift', sans-serif;
+  --font-ak-din: 'AK-DIN', 'Bahnschrift', 'AK-Bender', sans-serif;
+
+  --bg-deep: #0b0d12;
+  --ak-white: #f4f6f9;
+  --ak-white-hover: #ffffff;
+  --ak-dark: rgba(20, 23, 29, 0.92);
+  --ak-dark-solid: #15181e;
+  --ak-dark-border: rgba(255, 255, 255, 0.16);
+  --ak-ink: #14171d;
+  --ak-ink-sub: #525d70;
+  --text-main: #f4f6f9;
+  --text-muted: #98a5b8;
+  --accent: #00b4ff;
+  --accent-soft: rgba(0, 180, 255, 0.18);
+  --ak-yellow: #f4c430;
+  --ak-red: #e53935;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-ak-sans);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+.font-mono {
+  font-family: var(--font-ak-tech);
+  letter-spacing: 0.05em;
+}
+
+.font-serif {
+  font-family: var(--font-ak-serif);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ==================== APP SHELL ==================== */
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hud-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hud-layer > * {
+  pointer-events: auto;
+}
+
+/* ==================== WIDE PANORAMIC DORMITORY WORLD (2016×1134 UNIFIED ROOM) ==================== */
+.living-stage-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1016;
+}
+
+.dorm-viewport-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.dorm-viewport-clip:active {
+  cursor: grabbing;
+}
+
+/* Unified 2016×1134 wide panoramic room coordinate plane (background + chair + desk + Spine all locked 1:1!) */
+.dorm-world-pan {
+  position: absolute;
+  left: 50%;
+  margin-left: -1008px;
+  bottom: -12px;
+  width: 2016px;
+  height: 1134px;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.dorm-world-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: stageFadeIn 0.55s ease forwards;
+}
+
+.dorm-world-grading {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes stageFadeIn {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+/* Layer 2 (z=2): Grounded Wooden Study Chair planted on the oak floor (bottom: 215px) */
+.dorm-chair-grounded {
+  position: absolute;
+  left: 50%;
+  bottom: 215px;
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.study-chair-svg {
+  display: block;
+}
+
+/* Layer 3 (behind desk) or Layer 6 (in front of desk on wooden floor!): Official Spine 3.8 World Canvas */
+.dorm-spine-world-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+/* Layer 4 (z=4): Grounded Oak Study Desk planted on the oak floor (bottom: 190px, width: 460px) */
+.dorm-desk-grounded {
+  position: absolute;
+  left: 50%;
+  bottom: 190px;
+  transform: translateX(-50%);
+  width: 460px;
+  height: 176px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.dorm-desk-lamp-glow {
+  position: absolute;
+  left: -36px;
+  top: -64px;
+  width: 300px;
+  height: 180px;
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.dorm-desk-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.dorm-desk-lamp-mug {
+  position: absolute;
+  left: 20px;
+  top: -46px;
+  pointer-events: none;
+}
+
+.dorm-desk-center-prop {
+  position: absolute;
+  left: 50%;
+  top: 13px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Compact Open Hardcover Book with 3D Turning Page */
+.dorm-book-mini {
+  position: relative;
+  width: 174px;
+  height: 60px;
+  perspective: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dorm-book-cover {
+  position: relative;
+  width: 164px;
+  height: 54px;
+  display: flex;
+  background: #1b2434;
+  border: 2px solid #38bdf8;
+  border-radius: 3px;
+  padding: 3px;
+  transform: rotateX(28deg);
+  transform-style: preserve-3d;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.42);
+}
+
+.book-page {
+  flex: 1;
+  background: linear-gradient(90deg, #f3ebda 0%, #fffdf8 55%, #ece2cd 100%);
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.book-page-right {
+  background: linear-gradient(90deg, #e7dcc5 0%, #fffdf8 30%, #f3ebda 100%);
+}
+
+.page-header-line {
+  width: 58%;
+  height: 2.5px;
+  opacity: 0.85;
+}
+
+.page-text-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.page-text-lines span {
+  display: block;
+  height: 2px;
+  background: rgba(30, 41, 59, 0.36);
+}
+
+.book-gutter {
+  position: relative;
+  width: 5px;
+  background: rgba(15, 23, 42, 0.3);
+}
+
+.book-ribbon {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 3px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+}
+
+.book-turning-page {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: calc(50% - 5px);
+  height: calc(100% - 6px);
+  background: linear-gradient(90deg, #ede4d1, #fffdf7);
+  padding: 5px 6px;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+}
+
+.dorm-book-mini.is-reading-active .book-turning-page {
+  animation: pageTurn3D 5.8s ease-in-out infinite;
+}
+
+@keyframes pageTurn3D {
+  0%, 64% { transform: rotateY(0deg); opacity: 0; }
+  68% { transform: rotateY(-6deg); opacity: 0.98; }
+  88% { transform: rotateY(-174deg); opacity: 0.96; }
+  94%, 100% { transform: rotateY(-180deg); opacity: 0; }
+}
+
+/* Compact Live Drawing Blueprint */
+.dorm-blueprint-mini {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blueprint-svg {
+  transform: perspective(460px) rotateX(22deg);
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.45));
+}
+
+.bp-draw-line {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 0;
+}
+
+.dorm-blueprint-mini.is-drafting-active .bp-line-1 {
+  animation: bpDraw 6.5s ease-in-out infinite;
+}
+.dorm-blueprint-mini.is-drafting-active .bp-line-2 {
+  animation: bpDraw 6.5s ease-in-out 1.2s infinite;
+}
+.dorm-blueprint-mini.is-drafting-active .bp-line-3 {
+  animation: bpDraw 6.5s ease-in-out 2.4s infinite;
+}
+
+@keyframes bpDraw {
+  0% { stroke-dashoffset: 280; opacity: 0.35; }
+  45%, 85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 280; opacity: 0.35; }
+}
+
+.bp-gliding-pen {
+  transform: translate(92px, 38px);
+}
+
+.dorm-blueprint-mini.is-drafting-active .bp-gliding-pen {
+  animation: penDraftGlide 5.2s ease-in-out infinite;
+}
+
+@keyframes penDraftGlide {
+  0% { transform: translate(28px, 50px) rotate(-4deg); }
+  25% { transform: translate(68px, 20px) rotate(6deg); }
+  50% { transform: translate(118px, 42px) rotate(-3deg); }
+  75% { transform: translate(156px, 22px) rotate(8deg); }
+  100% { transform: translate(28px, 50px) rotate(-4deg); }
+}
+
+/* Rising mug steam */
+.steam-wisp {
+  animation: steamRise 3s ease-in-out infinite;
+}
+.steam-wisp.w2 {
+  animation-delay: 1.3s;
+}
+@keyframes steamRise {
+  0% { transform: translateY(3px); opacity: 0; }
+  38% { opacity: 0.65; }
+  100% { transform: translateY(-9px); opacity: 0; }
+}
+
+/* Right Desk Mascot */
+.dorm-desk-mascot-btn {
+  position: absolute;
+  right: 26px;
+  top: -32px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.18s ease;
+}
+
+.dorm-desk-mascot-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.dorm-mascot-chip {
+  margin-top: -6px;
+  padding: 1px 6px;
+  font-size: 9px;
+  background: #14171d;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f4f6f9;
+  white-space: nowrap;
+}
+
+.mascot-float-svg {
+  animation: mascotFloat 3.2s ease-in-out infinite;
+}
+@keyframes mascotFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.vinyl-spin {
+  transform-origin: 34px 61px;
+  animation: vinylSpin 4s linear infinite;
+}
+@keyframes vinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Study Prop Switcher mounted cleanly on front desk apron */
+.dorm-desk-prop-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 42px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  background: #14171d;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 2px;
+  gap: 2px;
+  pointer-events: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.ak-prop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.ak-prop-btn:hover {
+  color: #fff;
+}
+
+.ak-prop-btn.active {
+  background: #f4f6f9;
+  color: #11141a;
+}
+
+/* Cozy Floor Cushion (z=5) beside desk for Sleep/Break */
+.dorm-sleep-mat {
+  position: absolute;
+  left: calc(50% + 320px);
+  bottom: 146px;
+  transform: translateX(-50%);
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+/* Dynamic Grounded Floor Shadow (z=5) under walking/standing boots */
+.dorm-char-floor-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 158px;
+  width: 96px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(16, 11, 7, 0.65) 0%, rgba(16, 11, 7, 0) 74%);
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ==================== LIVE2D & SKINS STAGE ==================== */
+.living-stage-bg-wrap {
+  position: absolute;
+  inset: -24px;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.living-stage-bg-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.living-stage-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.living-watermark {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.05;
+  letter-spacing: 0.4em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.living-watermark span:first-child {
+  font-size: 12px;
+  font-weight: 700;
+}
+.living-watermark span:last-child {
+  font-size: clamp(64px, 10vw, 136px);
+  font-weight: 900;
+  line-height: 0.95;
+}
+
+.spine-stage-fullscreen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.living-char-parallax {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.living-char-motion {
+  position: relative;
+  height: 98vh;
+  width: 98vh;
+  max-width: 96vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.living-char-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: 50% 62%;
+  animation: liveBreath 5.2s ease-in-out infinite;
+}
+
+@keyframes liveBreath {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-4px) scale(1.003, 1.01); }
+}
+
+.living-weather-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* ==================== AUTHENTIC ARKNIGHTS OPERATION START BANNER SWEEP ==================== */
+.ak-op-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ak-op-banner-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px 28px;
+  background: rgba(16, 19, 25, 0.94);
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+  animation: akBannerSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ak-op-banner-code {
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0b0e14;
+  letter-spacing: 0.12em;
+}
+
+.ak-op-banner-text {
+  font-family: var(--font-ak-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+}
+
+.ak-op-banner-stripes {
+  width: 56px;
+  height: 14px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.75) 0,
+    rgba(255, 255, 255, 0.75) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+@keyframes akBannerSweep {
+  0% { opacity: 0; transform: scaleY(0.2) translateX(-30px); }
+  16% { opacity: 1; transform: scaleY(1) translateX(0); }
+  82% { opacity: 1; transform: scaleY(1) translateX(0); }
+  100% { opacity: 0; transform: scaleY(0.3) translateX(30px); }
+}
+
+/* ==================== TOP-CENTER ARKNIGHTS TELEMETRY + PAN CONTROLS ==================== */
+.ak-top-center-dock {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  pointer-events: auto;
+}
+
+.ak-telemetry-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 0;
+  background: rgba(18, 21, 27, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+}
+
+.ak-strip-accent {
+  width: 4px;
+  height: 22px;
+  display: block;
+}
+
+.ak-strip-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ak-strip-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f4f6f9;
+}
+
+.ak-strip-tag {
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  background: #f4f6f9;
+  color: #14171d;
+}
+
+.ak-pan-bar {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(18, 21, 27, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 2px;
+  gap: 2px;
+}
+
+.ak-pan-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.ak-pan-btn:hover {
+  color: #fff;
+}
+
+.ak-pan-btn.active {
+  background: #f4f6f9;
+  color: #11141a;
+  font-weight: 700;
+}
+
+.icon-write-bob {
+  animation: penWriteBob 1.2s ease-in-out infinite;
+}
+@keyframes penWriteBob {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(1.5px, -1.5px) rotate(-10deg); }
+}
+
+.mini-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+.mini-eq i {
+  display: block;
+  width: 2.5px;
+  animation: eqPulse 0.85s ease-in-out infinite;
+}
+.mini-eq i:nth-child(2) { animation-delay: 0.2s; }
+.mini-eq i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes eqPulse {
+  0%, 100% { height: 4px; opacity: 0.65; }
+  50% { height: 11px; opacity: 1; }
+}
+
+/* ==================== TOP-LEFT COMPACT DORM COMMAND STRIP ==================== */
+.top-left-hud {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  max-width: 282px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ak-doctor-plate {
+  background: var(--ak-dark);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  padding: 9px 11px 10px;
+}
+
+.ak-archive-profile-card {
+  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ak-plate-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ak-plate-code {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+.ak-plate-cv {
+  font-size: 9.5px;
+  color: #cbd5e1;
+}
+
+.ak-plate-identity {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+/* Iconic Arknights Level Badge */
+.ak-lv-diamond {
+  width: 40px;
+  height: 44px;
+  background: #f4f6f9;
+  color: #11141a;
+  border-bottom: 3px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.ak-lv-lbl {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #525d70;
+}
+
+.ak-lv-num {
+  font-family: var(--font-ak-din);
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 1px;
+  letter-spacing: 0.02em;
+}
+
+.ak-avatar-box {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--accent);
+  background: #11141a;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.ak-avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.live-dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 7px;
+  height: 7px;
+  background: #10b981;
+  border: 1.5px solid #11141a;
+}
+
+.ak-op-name {
+  font-family: var(--font-ak-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.ak-trust-pct {
+  font-size: 9.5px;
+  color: var(--ak-yellow);
+  font-weight: 700;
+}
+
+.ak-op-faction {
+  font-size: 10.5px;
+  color: #98a5b8;
+  margin-top: 1px;
+}
+
+.ak-progress-thin {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.ak-progress-thin > div {
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+.ak-voice-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ak-voice-seg {
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0d1016;
+}
+
+.ak-seg-btn {
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: #98a5b8;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.ak-seg-btn.active {
+  background: #f4f6f9;
+  color: #11141a;
+}
+
+.ak-voice-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #f4f6f9;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.ak-voice-play-btn:hover {
+  background: #f4f6f9;
+  color: #11141a;
+}
+
+/* Compact Dormitory Action Command Strip */
+.ak-cmd-bar {
+  background: rgba(18, 21, 27, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 6px 8px 7px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+.ak-cmd-header {
+  font-size: 9px;
+  color: #94a3b8;
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+}
+
+.ak-cmd-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ak-cmd-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #dbe4f0;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.ak-cmd-btn:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.ak-cmd-btn.active {
+  background: #f4f6f9;
+  color: #11141a;
+  border-color: #f4f6f9;
+}
+
+/* ==================== RIGHT-SIDE ICONIC ARKNIGHTS 3D-TILTED LOBBY DECK ==================== */
+.ak-lobby-deck-perspective {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 318px;
+  perspective: 1100px;
+}
+
+.ak-lobby-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform: rotateY(-4.5deg);
+  transform-origin: right center;
+  transition: transform 0.25s ease;
+}
+
+.ak-lobby-deck:hover {
+  transform: rotateY(-1.5deg);
+}
+
+/* Top Sanity / Cycles Telemetry Strip */
+.ak-sanity-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: rgba(18, 21, 27, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: 4px solid var(--accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.ak-sanity-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ak-led-square {
+  width: 7px;
+  height: 7px;
+}
+
+.ak-sanity-code {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #cbd5e1;
+  letter-spacing: 0.08em;
+}
+
+.ak-sanity-val {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ak-sanity-val small {
+  font-size: 9.5px;
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* HERO PURE-WHITE ARKNIGHTS OPERATION SLAB (Iconic 明日方舟「终端 / 作战」大白卡!) */
+.ak-hero-op-slab {
+  position: relative;
+  overflow: hidden;
+  background: var(--ak-white);
+  color: var(--ak-ink);
+  padding: 12px 14px 10px;
+  border-left: 5px solid #14171d;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.42),
+    4px 4px 0 rgba(20, 23, 29, 0.85);
+}
+
+.ak-tile-watermark {
+  position: absolute;
+  right: -4px;
+  bottom: 2px;
+  font-family: var(--font-ak-din);
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgba(20, 23, 29, 0.065);
+  pointer-events: none;
+  line-height: 0.9;
+}
+
+.ak-hero-top-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.ak-hero-eyebrow {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #525d70;
+  letter-spacing: 0.08em;
+}
+
+.ak-phase-tabs {
+  display: inline-flex;
+  border: 1px solid #cbd5e1;
+  background: #e2e8f0;
+}
+
+.ak-phase-tab {
+  padding: 2px 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+}
+
+.ak-hero-main-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ak-hero-title {
+  font-family: var(--font-ak-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #11141a;
+  letter-spacing: 0.06em;
+}
+
+.ak-hero-clock {
+  font-family: var(--font-ak-din);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 0.96;
+  color: #11141a;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.ak-hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  min-width: 104px;
+}
+
+.ak-deploy-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 38px;
+  padding: 0 11px;
+  border: none;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.ak-deploy-primary-btn:hover {
+  filter: brightness(1.06);
+  transform: translateX(-2px);
+}
+
+.ak-hero-sub-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.ak-white-sub-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 24px;
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ak-white-sub-btn:hover {
+  background: #14171d;
+  color: #ffffff;
+  border-color: #14171d;
+}
+
+.ak-hero-progress {
+  position: relative;
+  z-index: 2;
+  margin-top: 10px;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    #cbd5e1 0,
+    #cbd5e1 10px,
+    transparent 10px,
+    transparent 13px
+  );
+}
+
+.ak-hero-progress-fill {
+  height: 100%;
+  transition: width 0.4s linear;
+}
+
+.ak-hero-settings {
+  position: relative;
+  z-index: 2;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ak-setting-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #475569;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ak-light-input {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid #94a3b8;
+  background: #ffffff;
+  color: #11141a;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ak-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  background: #14171d;
+  color: #f4f6f9;
+  border: none;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ASYMMETRIC ARKNIGHTS LOBBY TILES (干员 / 任务 / 档案 / 手记 / 蚀刻章 / 通讯录) */
+.ak-lobby-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.ak-tile {
+  position: relative;
+  overflow: hidden;
+  padding: 10px 12px 9px;
+  text-align: left;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ak-tile:hover {
+  transform: translateX(-4px);
+}
+
+.ak-tile-white {
+  background: var(--ak-white);
+  color: #11141a;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36), 3px 3px 0 rgba(20, 23, 29, 0.8);
+}
+
+.ak-tile-white:hover {
+  background: #ffffff;
+}
+
+.ak-tile-dark {
+  background: rgba(24, 28, 36, 0.94);
+  color: #f4f6f9;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+}
+
+.ak-tile-dark:hover {
+  border-color: #ffffff;
+}
+
+.ak-tile-bg-en {
+  position: absolute;
+  right: -2px;
+  bottom: -4px;
+  font-family: var(--font-ak-din);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  opacity: 0.075;
+  pointer-events: none;
+}
+
+.ak-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.ak-tile-count {
+  font-size: 9.5px;
+  font-weight: 700;
+  opacity: 0.65;
+}
+
+.ak-tile-badge {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 1px 6px;
+}
+
+.ak-red-pip {
+  width: 8px;
+  height: 8px;
+  background: var(--ak-red);
+  box-shadow: 0 0 8px var(--ak-red);
+}
+
+.ak-tile-cn {
+  font-family: var(--font-ak-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.ak-tile-sub {
+  font-size: 10px;
+  opacity: 0.68;
+  margin-top: 2px;
+}
+
+.ak-lobby-footer-row {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.ak-strip-tile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(18, 21, 27, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4f6f9;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.ak-strip-tile:hover {
+  border-color: #ffffff;
+  transform: translateX(-3px);
+}
+
+.ak-strip-num {
+  margin-left: auto;
+  font-size: 9.5px;
+  color: #94a3b8;
+}
+
+/* ==================== ARKNIGHTS SLIDE-OVER TERMINAL DRAWERS ==================== */
+.ak-terminal-drawer {
+  position: absolute;
+  top: 14px;
+  bottom: 72px;
+  width: 392px;
+  max-width: calc(100vw - 32px);
+  background: rgba(16, 19, 25, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+  display: flex;
+  flex-direction: column;
+  z-index: 32;
+}
+
+.ak-terminal-left {
+  left: 16px;
+  animation: slideInLeft 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ak-terminal-right {
+  right: 16px;
+  animation: slideInRight 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.ak-terminal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0d1016;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Iconic Arknights Top-Left White/Black "◀ 返回 // BACK" Bar */
+.ak-back-bar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px 10px 14px;
+  background: #f4f6f9;
+  color: #11141a;
+  border: none;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 0 100%);
+  transition: background 0.14s ease;
+}
+
+.ak-back-bar-btn:hover {
+  background: #ffffff;
+}
+
+.ak-back-en {
+  font-size: 9.5px;
+  color: #525d70;
+  letter-spacing: 0.08em;
+}
+
+.ak-terminal-bar-code {
+  padding-right: 14px;
+  font-size: 10px;
+  color: #94a3b8;
+  letter-spacing: 0.12em;
+}
+
+.ak-terminal-header-white {
+  position: relative;
+  background: #eef1f6;
+  color: #11141a;
+  padding: 12px 15px 12px;
+}
+
+.ak-terminal-title-cn {
+  font-family: var(--font-ak-serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.ak-terminal-title-sub {
+  font-size: 11px;
+  color: #525d70;
+  margin-top: 2px;
+}
+
+.ak-hazard-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+}
+
+.ak-terminal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 13px;
+}
+
+.ak-subtab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+}
+
+.ak-subtab-btn.active {
+  background: #14171d;
+  border-color: #14171d;
+  color: #ffffff;
+}
+
+.ak-section-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 12px;
+}
+
+.ak-skin-choice {
+  padding: 7px 9px;
+  text-align: left;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #dbe4f0;
+}
+
+.ak-skin-choice.active {
+  background: #f4f6f9;
+  color: #11141a;
+}
+
+.ak-operator-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 4px solid var(--accent);
+  color: #f4f6f9;
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+
+.ak-operator-row:hover {
+  background: rgba(255, 255, 255, 0.09);
+  transform: translateX(3px);
+}
+
+.ak-operator-row.active {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.ak-op-thumb {
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--accent);
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #0d1016;
+}
+
+.ak-op-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ak-tag-white {
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 2px 6px;
+  background: #f4f6f9;
+  color: #11141a;
+}
+
+.ak-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.ak-inline-btn.active {
+  background: #f4f6f9;
+  color: #11141a;
+  border-color: #f4f6f9;
+}
+
+.ak-btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #f4f6f9;
+  color: #11141a;
+  border: none;
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.ak-btn-white:hover {
+  background: #ffffff;
+}
+
+.ak-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==================== BOTTOM-LEFT AUTHENTIC ARKNIGHTS LOBBY SPEECH RIBBON ==================== */
+.ak-dialogue-wrap {
+  position: absolute;
+  left: 16px;
+  bottom: 66px;
+  width: min(510px, 43vw);
+  min-width: 310px;
+  z-index: 12;
+  animation: slideUpFade 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ak-dialogue-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-right: 18px;
+  margin-bottom: -1px;
+}
+
+.ak-dialogue-speaker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 16px 4px 10px;
+  background: rgba(18, 22, 29, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+}
+
+.ak-dialogue-diamond {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.ak-dialogue-name {
+  font-family: var(--font-ak-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.08em;
+}
+
+.ak-dialogue-subtag {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: rgba(226, 232, 240, 0.72);
+  letter-spacing: 0.08em;
+  padding-left: 5px;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.ak-dialogue-ghost-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  background: rgba(16, 20, 26, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  margin-bottom: 3px;
+}
+
+.ak-ghost-icon {
+  width: 22px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  color: rgba(226, 232, 240, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.ak-ghost-icon:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ak-dialogue-box {
+  position: relative;
+  padding: 10px 26px 11px 15px;
+  background: linear-gradient(
+    94deg,
+    rgba(16, 19, 25, 0.78) 0%,
+    rgba(16, 19, 25, 0.64) 64%,
+    rgba(16, 19, 25, 0.26) 94%,
+    rgba(16, 19, 25, 0.06) 100%
+  );
+  backdrop-filter: blur(12px) saturate(1.1);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  border-left: 2.5px solid var(--dlg-accent, var(--accent));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+}
+
+.ak-dialogue-hairline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+}
+
+.ak-dialogue-text {
+  font-size: 13px;
+  line-height: 1.68;
+  letter-spacing: 0.025em;
+  color: rgba(248, 250, 252, 0.96);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+
+.ak-dialogue-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.ak-choice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 9px;
+  background: rgba(244, 246, 249, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-left: 2.5px solid var(--dlg-accent, var(--accent));
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.ak-choice-btn:hover {
+  background: #f4f6f9;
+  color: #11141a;
+  border-color: #f4f6f9;
+  transform: translateX(3px);
+}
+
+.ak-choice-diamond {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ==================== UNIFIED BOTTOM EDGE ARKNIGHTS DOCK ==================== */
+.bottom-dock {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.bottom-left-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.ak-bottom-slab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 10px;
+  background: rgba(18, 21, 27, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f4f6f9;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
+}
+
+.ak-msr-badge {
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 2px 5px;
+  background: #f4f6f9;
+  color: #11141a;
+  letter-spacing: 0.08em;
+}
+
+.ak-play-sq-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ak-scenery-btn {
+  cursor: pointer;
+  padding: 0 12px;
+}
+
+.ak-scenery-btn:hover {
+  border-color: #ffffff;
+}
+
+.ak-popover-panel {
+  position: absolute;
+  left: 0;
+  bottom: 52px;
+  background: rgba(16, 19, 25, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  z-index: 35;
+  pointer-events: auto;
+  animation: slideUpFade 0.18s ease;
+}
+
+.audio-popover {
+  width: 374px;
+  max-width: calc(100vw - 32px);
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.scenery-popover {
+  width: 460px;
+  max-width: calc(100vw - 32px);
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+.ak-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #eef1f6;
+  color: #11141a;
+  border-bottom: 2px solid var(--accent);
+}
+
+.ak-popover-header .ak-micro-btn {
+  background: #14171d;
+  color: #f4f6f9;
+  border-color: #14171d;
+}
+
+.ak-popover-header .ak-micro-btn:hover {
+  background: #e53935;
+  color: #ffffff;
+  border-color: #e53935;
+}
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bottom-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.ak-mode-switcher {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 3px;
+  gap: 3px;
+  background: rgba(18, 21, 27, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ak-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border: none;
+  background: transparent;
+  color: #98a5b8;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.ak-mode-btn:hover {
+  color: #ffffff;
+}
+
+.ak-mode-btn.active {
+  background: #f4f6f9;
+  color: #11141a;
+}
+
+.ak-tool-btn {
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ak-tool-btn:hover {
+  border-color: #ffffff;
+}
+
+.ak-end-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 15px;
+  background: var(--ak-red);
+  color: #ffffff;
+  border: none;
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+  box-shadow: 0 8px 20px rgba(229, 57, 53, 0.35);
+}
+
+.ak-end-call-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* Mini Dorm Chibi in Live2D / Skins modes */
+.mini-chibi-dock {
+  position: absolute;
+  left: 16px;
+  bottom: 185px;
+  z-index: 8;
+  width: 148px;
+  padding: 4px;
+  background: rgba(18, 21, 27, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mini-chibi-canvas-wrap {
+  width: 138px;
+  height: 112px;
+  margin: 0 auto;
+}
+
+.mini-chibi-footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 5px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==================== SHARED CONTROLS & MODALS ==================== */
+.ak-micro-btn {
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ak-micro-btn:hover,
+.ak-micro-btn.active {
+  background: #f4f6f9;
+  color: #11141a;
+  border-color: #f4f6f9;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4f6f9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon-btn:hover,
+.icon-btn.active {
+  background: #f4f6f9;
+  color: #11141a;
+}
+
+.btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f4f6f9;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #f4f6f9;
+  border: none;
+  color: #11141a;
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.rhodes-input,
+.rhodes-textarea {
+  width: 100%;
+  background: #0d1016;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 10px;
+  color: #f4f6f9;
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+  user-select: text;
+}
+
+.rhodes-input:focus,
+.rhodes-textarea:focus {
+  border-color: var(--accent);
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.2);
+  height: 4px;
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #f4f6f9;
+  border: 2px solid var(--accent);
+  cursor: pointer;
+}
+
+/* Achievement Toast */
+.achievement-toast {
+  position: fixed;
+  bottom: 66px;
+  right: 16px;
+  z-index: 120;
+  max-width: 320px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 15px;
+  background: #15181e;
+  border: 1px solid var(--ak-yellow);
+  border-left: 4px solid var(--ak-yellow);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+/* Fullscreen ADV Visual Novel & End Call Modal */
+.vn-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #080a0f;
+  overflow: hidden;
+}
+
+.vn-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.68) saturate(1.06);
+  transform: scale(1.03);
+}
+
+.vn-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 10, 15, 0.96) 0%, rgba(8, 10, 15, 0.35) 38%, transparent 65%);
+}
+
+.vn-character-art {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 92vh;
+  max-width: 90vw;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.75));
+  pointer-events: none;
+}
+
+.vn-dialogue-panel {
+  position: relative;
+  z-index: 5;
+  width: min(880px, calc(100vw - 40px));
+  margin: 0 auto 28px;
+  padding: 20px 26px;
+  background: rgba(16, 19, 25, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-left: 5px solid var(--accent);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+}
+
+.glass-panel {
+  background: rgba(18, 21, 27, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 1120px) {
+  .audio-track-meta,
+  .btn-label-hide-md,
+  .mini-chibi-dock {
+    display: none;
+  }
+  .ak-dialogue-wrap {
+    width: min(440px, calc(100vw - 360px));
+  }
+}
+
+@media (max-width: 860px) {
+  .ak-lobby-deck-perspective {
+    width: 276px;
+  }
+  .ak-dialogue-wrap {
+    width: calc(100vw - 32px);
+    min-width: 0;
+  }
+}

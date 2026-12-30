@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build & desktop packaging outputs
+dist/
+release/
+*.tsbuildinfo
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
