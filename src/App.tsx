@@ -990,13 +990,29 @@ export default function App() {
             }}
             onSkipPhase={() => handlePhaseComplete(true)}
             onUpdateDurations={(f, sb, lb) => {
+              const prevActiveSecs =
+                (phase === 'focus'
+                  ? focusMinutes
+                  : phase === 'shortBreak'
+                  ? shortBreakMinutes
+                  : longBreakMinutes) * 60;
+              const nextActiveSecs =
+                (phase === 'focus' ? f : phase === 'shortBreak' ? sb : lb) * 60;
+
               setFocusMinutes(f);
               setShortBreakMinutes(sb);
               setLongBreakMinutes(lb);
-              if (!isRunning) {
-                const s = (phase === 'focus' ? f : phase === 'shortBreak' ? sb : lb) * 60;
-                setSecondsLeft(s);
-                setTotalSeconds(s);
+
+              // ALWAYS reflect custom time changes immediately on the clock — even if the timer is running!
+              if (nextActiveSecs !== prevActiveSecs) {
+                if (!isRunning) {
+                  setSecondsLeft(nextActiveSecs);
+                  setTotalSeconds(nextActiveSecs);
+                } else {
+                  const delta = nextActiveSecs - prevActiveSecs;
+                  setTotalSeconds(nextActiveSecs);
+                  setSecondsLeft((cur) => Math.max(10, Math.min(nextActiveSecs, cur + delta)));
+                }
               }
             }}
             onQuickDemo10s={() => {

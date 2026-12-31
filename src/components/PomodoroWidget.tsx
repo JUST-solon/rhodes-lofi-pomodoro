@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Play,
   Pause,
@@ -15,6 +15,8 @@ import {
   ChevronRight,
   EyeOff,
   Eye,
+  Minus,
+  Plus,
 } from 'lucide-react';
 import { TimerPhase } from '../types';
 import { LeftDrawerTab } from './LeftDrawerPanels';
@@ -48,12 +50,17 @@ interface PomodoroWidgetProps {
   onOpenRightTab: (tab: RightTerminalTab) => void;
 }
 
+const FOCUS_PRESETS = [15, 25, 35, 45, 60, 90];
+
+function clampMinutes(val: number, min: number, max: number): number {
+  if (!Number.isFinite(val)) return min;
+  return Math.max(min, Math.min(max, Math.round(val)));
+}
+
 /**
  * Authentic Arknights (明日方舟) Main Lobby Right-Side 3D-Tilted Tactical Deck!
- * Features:
- * - Top Sanity / Chrono Telemetry Strip
- * - Pure-White Iconic "专注作战 / OPERATION" Hero Slab (like Arknights' iconic white Terminal card!)
- * - Asymmetric White & Charcoal Arknights Lobby Tiles (干员 / 任务 / 档案 / 手记 / 蚀刻章 / 通讯录)
+ * Now features direct inline custom duration adjustment (−5 / −1 / direct input / +1 / +5),
+ * quick presets (15m–90m), smooth slider, and free-typing inputs (1–180 min) that never snap back while typing.
  */
 export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
   phase,
@@ -84,10 +91,82 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
   const [showSettings, setShowSettings] = useState(false);
   const [tilesCollapsed, setTilesCollapsed] = useState(false);
 
+  // Free-typing string drafts so users can freely clear & enter any custom duration (1–180 min) without snapping back!
+  const [focusDraft, setFocusDraft] = useState(String(focusMinutes));
+  const [shortDraft, setShortDraft] = useState(String(shortBreakMinutes));
+  const [longDraft, setLongDraft] = useState(String(longBreakMinutes));
+
+  useEffect(() => {
+    setFocusDraft(String(focusMinutes));
+  }, [focusMinutes]);
+  useEffect(() => {
+    setShortDraft(String(shortBreakMinutes));
+  }, [shortBreakMinutes]);
+  useEffect(() => {
+    setLongDraft(String(longBreakMinutes));
+  }, [longBreakMinutes]);
+
   const mins = Math.floor(secondsLeft / 60);
   const secs = secondsLeft % 60;
   const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   const progress = totalSeconds > 0 ? Math.max(0, Math.min(1, 1 - secondsLeft / totalSeconds)) : 0;
+
+  const activePhaseMinutes =
+    phase === 'focus' ? focusMinutes : phase === 'shortBreak' ? shortBreakMinutes : longBreakMinutes;
+  const activePhaseDraft =
+    phase === 'focus' ? focusDraft : phase === 'shortBreak' ? shortDraft : longDraft;
+  const activeMax = phase === 'focus' ? 180 : phase === 'shortBreak' ? 60 : 90;
+
+  const applyPhaseDuration = (nextVal: number) => {
+    if (phase === 'focus') {
+      const clamped = clampMinutes(nextVal, 1, 180);
+      setFocusDraft(String(clamped));
+      onUpdateDurations(clamped, shortBreakMinutes, longBreakMinutes);
+    } else if (phase === 'shortBreak') {
+      const clamped = clampMinutes(nextVal, 1, 60);
+      setShortDraft(String(clamped));
+      onUpdateDurations(focusMinutes, clamped, longBreakMinutes);
+    } else {
+      const clamped = clampMinutes(nextVal, 1, 90);
+      setLongDraft(String(clamped));
+      onUpdateDurations(focusMinutes, shortBreakMinutes, clamped);
+    }
+  };
+
+  const handleDraftChange = (target: TimerPhase, raw: string) => {
+    // Allow empty string or up to 3 digits while typing smoothly
+    if (!/^\d{0,3}$/.test(raw)) return;
+    if (target === 'focus') setFocusDraft(raw);
+    else if (target === 'shortBreak') setShortDraft(raw);
+    else setLongDraft(raw);
+
+    const parsed = parseInt(raw, 10);
+    if (!Number.isNaN(parsed) && parsed >= 1) {
+      if (target === 'focus') {
+        onUpdateDurations(clampMinutes(parsed, 1, 180), shortBreakMinutes, longBreakMinutes);
+      } else if (target === 'shortBreak') {
+        onUpdateDurations(focusMinutes, clampMinutes(parsed, 1, 60), longBreakMinutes);
+      } else {
+        onUpdateDurations(focusMinutes, shortBreakMinutes, clampMinutes(parsed, 1, 90));
+      }
+    }
+  };
+
+  const commitDraft = (target: TimerPhase) => {
+    if (target === 'focus') {
+      const clamped = clampMinutes(parseInt(focusDraft, 10) || focusMinutes, 1, 180);
+      setFocusDraft(String(clamped));
+      onUpdateDurations(clamped, shortBreakMinutes, longBreakMinutes);
+    } else if (target === 'shortBreak') {
+      const clamped = clampMinutes(parseInt(shortDraft, 10) || shortBreakMinutes, 1, 60);
+      setShortDraft(String(clamped));
+      onUpdateDurations(focusMinutes, clamped, longBreakMinutes);
+    } else {
+      const clamped = clampMinutes(parseInt(longDraft, 10) || longBreakMinutes, 1, 90);
+      setLongDraft(String(clamped));
+      onUpdateDurations(focusMinutes, shortBreakMinutes, clamped);
+    }
+  };
 
   const phaseTitle =
     phase === 'focus'
@@ -115,11 +194,12 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
             <button
-              className={`ak-micro-btn ${showSettings ? 'active' : ''}`}
-              title="自定义番茄钟时长"
+              className={`ak-micro-label-btn ${showSettings ? 'active' : ''}`}
+              title="展开完整时长滑块与预设设置"
               onClick={() => setShowSettings((v) => !v)}
             >
-              <SlidersHorizontal size={12} />
+              <SlidersHorizontal size={11} />
+              <span>调时</span>
             </button>
             <button
               className="ak-micro-btn"
@@ -133,7 +213,6 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
 
         {/* HERO PURE-WHITE ARKNIGHTS OPERATION SLAB (Iconic 明日方舟「终端 / 作战」风格!) */}
         <div className="ak-hero-op-slab">
-          {/* Oversized faint Arknights background watermark */}
           <span className="ak-tile-watermark font-mono" aria-hidden="true">
             OPERATION
           </span>
@@ -194,6 +273,62 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
             </div>
           </div>
 
+          {/* DIRECT INLINE DURATION ADJUSTER (Always visible & editable! −5 / −1 / direct input / +1 / +5) */}
+          <div className="ak-inline-time-bar">
+            <button
+              type="button"
+              className="ak-time-step-btn"
+              onClick={() => applyPhaseDuration(activePhaseMinutes - 5)}
+              title="减少 5 分钟"
+            >
+              -5
+            </button>
+            <button
+              type="button"
+              className="ak-time-step-btn"
+              onClick={() => applyPhaseDuration(activePhaseMinutes - 1)}
+              title="减少 1 分钟"
+            >
+              <Minus size={11} />
+            </button>
+
+            <div className="ak-time-inline-input-wrap" title="可直接输入 1~180 分钟自定义时长">
+              <input
+                type="text"
+                inputMode="numeric"
+                aria-label="自定义时长(分钟)"
+                value={activePhaseDraft}
+                onChange={(e) => handleDraftChange(phase, e.target.value)}
+                onBlur={() => commitDraft(phase)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    commitDraft(phase);
+                    (e.target as HTMLInputElement).blur();
+                  }
+                }}
+                className="ak-inline-min-input font-mono"
+              />
+              <span className="ak-inline-min-unit">分钟</span>
+            </div>
+
+            <button
+              type="button"
+              className="ak-time-step-btn"
+              onClick={() => applyPhaseDuration(activePhaseMinutes + 1)}
+              title="增加 1 分钟"
+            >
+              <Plus size={11} />
+            </button>
+            <button
+              type="button"
+              className="ak-time-step-btn"
+              onClick={() => applyPhaseDuration(activePhaseMinutes + 5)}
+              title="增加 5 分钟"
+            >
+              +5
+            </button>
+          </div>
+
           {/* Bottom Segmented Progress Strip */}
           <div className="ak-hero-progress">
             <div
@@ -205,50 +340,93 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
             />
           </div>
 
-          {/* Collapsible Settings Drawer inside Hero Slab */}
+          {/* Collapsible Full Duration Slider, Presets & Break Settings Drawer */}
           {showSettings && (
             <div className="ak-hero-settings">
+              {/* Quick Focus Presets */}
+              <div>
+                <div className="ak-setting-row-head">
+                  <span>快捷专注时长</span>
+                  <span className="font-mono" style={{ color: '#11141a', fontWeight: 700 }}>
+                    {focusMinutes} MIN
+                  </span>
+                </div>
+                <div className="ak-preset-grid">
+                  {FOCUS_PRESETS.map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => {
+                        setFocusDraft(String(m));
+                        onUpdateDurations(m, shortBreakMinutes, longBreakMinutes);
+                      }}
+                      className={`ak-preset-chip font-mono ${focusMinutes === m ? 'active' : ''}`}
+                    >
+                      {m}m
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Smooth Range Slider for Current Phase */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span className="font-mono" style={{ fontSize: 10, color: '#475569', whiteSpace: 'nowrap' }}>
+                  1m
+                </span>
+                <input
+                  type="range"
+                  min={1}
+                  max={activeMax}
+                  step={1}
+                  value={activePhaseMinutes}
+                  onChange={(e) => applyPhaseDuration(Number(e.target.value))}
+                  className="ak-light-slider"
+                />
+                <span className="font-mono" style={{ fontSize: 10, color: '#475569', whiteSpace: 'nowrap' }}>
+                  {activeMax}m
+                </span>
+              </div>
+
+              {/* Free-Typing Custom Inputs for All 3 Phases */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
                 <label className="ak-setting-label">
-                  专注(分)
+                  专注(1-180分)
                   <input
-                    type="number"
-                    min={1}
-                    max={90}
-                    value={focusMinutes}
-                    onChange={(e) =>
-                      onUpdateDurations(Math.max(1, Number(e.target.value) || 25), shortBreakMinutes, longBreakMinutes)
-                    }
+                    type="text"
+                    inputMode="numeric"
+                    value={focusDraft}
+                    onChange={(e) => handleDraftChange('focus', e.target.value)}
+                    onBlur={() => commitDraft('focus')}
+                    onKeyDown={(e) => e.key === 'Enter' && commitDraft('focus')}
                     className="ak-light-input"
                   />
                 </label>
                 <label className="ak-setting-label">
-                  短休(分)
+                  短休(1-60分)
                   <input
-                    type="number"
-                    min={1}
-                    max={30}
-                    value={shortBreakMinutes}
-                    onChange={(e) =>
-                      onUpdateDurations(focusMinutes, Math.max(1, Number(e.target.value) || 5), longBreakMinutes)
-                    }
+                    type="text"
+                    inputMode="numeric"
+                    value={shortDraft}
+                    onChange={(e) => handleDraftChange('shortBreak', e.target.value)}
+                    onBlur={() => commitDraft('shortBreak')}
+                    onKeyDown={(e) => e.key === 'Enter' && commitDraft('shortBreak')}
                     className="ak-light-input"
                   />
                 </label>
                 <label className="ak-setting-label">
-                  长休(分)
+                  长休(1-90分)
                   <input
-                    type="number"
-                    min={5}
-                    max={45}
-                    value={longBreakMinutes}
-                    onChange={(e) =>
-                      onUpdateDurations(focusMinutes, shortBreakMinutes, Math.max(5, Number(e.target.value) || 15))
-                    }
+                    type="text"
+                    inputMode="numeric"
+                    value={longDraft}
+                    onChange={(e) => handleDraftChange('longBreak', e.target.value)}
+                    onBlur={() => commitDraft('longBreak')}
+                    onKeyDown={(e) => e.key === 'Enter' && commitDraft('longBreak')}
                     className="ak-light-input"
                   />
                 </label>
               </div>
+
               <button className="ak-demo-btn" onClick={onQuickDemo10s}>
                 <Sparkles size={12} />
                 10 秒作战体验（立即测试结算语音与休息动作）
@@ -260,7 +438,6 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
         {/* ASYMMETRIC ARKNIGHTS LOBBY TACTICAL TILES (干员 / 任务 / 档案 / 手记 / 蚀刻章 / 通讯录) */}
         {!tilesCollapsed && (
           <div className="ak-lobby-grid">
-            {/* Row 1: Two Crisp Pure-White Primary Arknights Tiles */}
             <button className="ak-tile ak-tile-white" onClick={() => onOpenLeftTab('operators')}>
               <span className="ak-tile-bg-en font-mono">OPERATORS</span>
               <div className="ak-tile-top">
@@ -285,7 +462,6 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
               <div className="ak-tile-sub">待办清单 · 专注目标</div>
             </button>
 
-            {/* Row 2: Charcoal Dark + White Split Tiles */}
             <button className="ak-tile ak-tile-dark" onClick={() => onOpenLeftTab('stories')}>
               <span className="ak-tile-bg-en font-mono">ARCHIVE</span>
               <div className="ak-tile-top">
@@ -306,7 +482,6 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
               <div className="ak-tile-sub">随身笔记 · 伴学日历</div>
             </button>
 
-            {/* Row 3: Compact Matte-Black Utility Strip with Diagonal Hazard Accent */}
             <div className="ak-lobby-footer-row">
               <button className="ak-strip-tile" onClick={() => onOpenLeftTab('achievements')}>
                 <Trophy size={13} color="#f4c430" />

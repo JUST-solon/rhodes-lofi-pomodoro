@@ -4,7 +4,7 @@
 
 ## 下载桌面程序 (Windows)
 
-前往本仓库右侧的 **[Releases](../../releases)** 页面，直接下载 `Rhodes-Island-LoFi-Story-2.0.0-Portable.exe`，双击即可免安装直接运行（无需配置 Node.js 或浏览器环境，支持最小化后台持续计时与播放 Lo-Fi 音乐，`F11` 一键切换全屏）。
+前往本仓库右侧的 **[Releases](../../releases)** 页面，直接下载最新版的 `Rhodes-Island-LoFi-Story-*-Portable.exe`，双击即可免安装直接运行（无需配置 Node.js 或浏览器环境，支持最小化后台持续计时与播放 Lo-Fi 音乐，`F11` 一键切换全屏）。
 
 ## 核心特性
 
