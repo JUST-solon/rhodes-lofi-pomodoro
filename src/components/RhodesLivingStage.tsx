@@ -95,6 +95,7 @@ export const RhodesLivingStage: React.FC<RhodesLivingStageProps> = ({
   onSpineAnimChange,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const windowCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const bgParallaxRef = useRef<HTMLDivElement | null>(null);
   const charParallaxRef = useRef<HTMLDivElement | null>(null);
   const sparklesRef = useRef<SparkleBurst[]>([]);
@@ -267,7 +268,125 @@ export const RhodesLivingStage: React.FC<RhodesLivingStageProps> = ({
     };
   }, [stageMode]);
 
-  // High-DPI Canvas 2D Weather & Click Sparkles
+  // Window-Clipped OUTSIDE Weather Canvas (strictly confined to the left window panes — NEVER rains or snows indoors!)
+  useEffect(() => {
+    if (stageMode !== 'study') return;
+    const isWindowRain = scenery.id === 'penguin_bar';
+    const isWindowSnow = scenery.id === 'kjerag_cabin';
+    if (!isWindowRain && !isWindowSnow) return;
+
+    const wCanvas = windowCanvasRef.current;
+    if (!wCanvas) return;
+    const ctx = wCanvas.getContext('2d');
+    if (!ctx) return;
+
+    const width = 520;
+    const height = 860;
+    wCanvas.width = width;
+    wCanvas.height = height;
+
+    const drops: WeatherParticle[] = [];
+    if (isWindowRain) {
+      // Outside dusk rain streaks + slow window-pane water beads strictly inside the left window glass!
+      for (let i = 0; i < 65; i++) {
+        drops.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: -1.6 - Math.random() * 0.9,
+          vy: 11 + Math.random() * 7,
+          size: 14 + Math.random() * 18,
+          alpha: 0.16 + Math.random() * 0.24,
+          phase: Math.random() * Math.PI * 2,
+          kind: 'streak',
+        });
+      }
+      for (let i = 0; i < 24; i++) {
+        drops.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: 0,
+          vy: 0.35 + Math.random() * 0.85,
+          size: 2.0 + Math.random() * 2.6,
+          alpha: 0.22 + Math.random() * 0.28,
+          phase: Math.random() * Math.PI * 2,
+          kind: 'drop',
+        });
+      }
+    } else {
+      // Peaceful falling snowflakes strictly outside the left pine timber window!
+      for (let i = 0; i < 48; i++) {
+        drops.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: -0.25 + Math.random() * 0.5,
+          vy: 0.65 + Math.random() * 1.15,
+          size: 1.8 + Math.random() * 2.8,
+          alpha: 0.32 + Math.random() * 0.48,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+
+    let raf = 0;
+    let time = 0;
+    const renderWindowWeather = () => {
+      raf = requestAnimationFrame(renderWindowWeather);
+      time += 0.016;
+      ctx.clearRect(0, 0, width, height);
+
+      for (const p of drops) {
+        if (isWindowRain) {
+          if (p.kind === 'streak') {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y > height + 30) {
+              p.y = -30;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -20) p.x = width + 10;
+            ctx.strokeStyle = `rgba(196, 228, 255, ${p.alpha})`;
+            ctx.lineWidth = 1.15;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x + p.vx * 1.25, p.y + p.size);
+            ctx.stroke();
+          } else {
+            p.y += p.vy + Math.max(0, Math.sin(time * 0.9 + p.phase)) * 0.35;
+            p.x += Math.sin(time * 1.3 + p.phase) * 0.08;
+            if (p.y > height + 10) {
+              p.y = -10;
+              p.x = Math.random() * width;
+            }
+            ctx.fillStyle = `rgba(218, 240, 255, ${p.alpha * 0.6})`;
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y, p.size * 0.65, p.size * 1.2, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else {
+          p.x += p.vx + Math.sin(time * 0.85 + p.phase) * 0.45;
+          p.y += p.vy;
+          if (p.y > height + 12) {
+            p.y = -12;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 10) p.x = -10;
+          if (p.x < -10) p.x = width + 10;
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 1.8);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${p.alpha})`);
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    };
+    renderWindowWeather();
+
+    return () => cancelAnimationFrame(raf);
+  }, [stageMode, scenery.id]);
+
+  // High-DPI Indoor Ambient Motes (ONLY soft sunlit dust motes — NEVER rain or snow indoors!) & Click Sparkles
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -291,43 +410,18 @@ export const RhodesLivingStage: React.FC<RhodesLivingStageProps> = ({
     const weather = scenery.weather;
     const particles: WeatherParticle[] = [];
 
-    if (weather === 'rain') {
-      for (let i = 0; i < 62; i++) {
-        particles.push({
-          x: Math.random() * width * 0.45,
-          y: Math.random() * height,
-          vx: -1.8 - Math.random() * 1.1,
-          vy: 12 + Math.random() * 8,
-          size: 12 + Math.random() * 15,
-          alpha: 0.12 + Math.random() * 0.18,
-          phase: Math.random() * Math.PI * 2,
-          kind: 'streak',
-        });
-      }
-    } else if (weather === 'snow') {
-      for (let i = 0; i < 42; i++) {
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: -0.25 + Math.random() * 0.5,
-          vy: 0.45 + Math.random() * 0.9,
-          size: 1.5 + Math.random() * 2.5,
-          alpha: 0.18 + Math.random() * 0.34,
-          phase: Math.random() * Math.PI * 2,
-        });
-      }
-    } else {
-      for (let i = 0; i < 34; i++) {
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: 0.1 + Math.random() * 0.2,
-          vy: -(0.08 + Math.random() * 0.2),
-          size: 1.6 + Math.random() * 3.0,
-          alpha: 0.12 + Math.random() * 0.26,
-          phase: Math.random() * Math.PI * 2,
-        });
-      }
+    // Physically natural indoor-only atmosphere: ONLY delicate sunlit dust motes in sunlit/library rooms (zero indoor rain/snow!)
+    const moteCount = weather === 'sunbeams' ? 22 : weather === 'dust' ? 16 : 0;
+    for (let i = 0; i < moteCount; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: 0.08 + Math.random() * 0.14,
+        vy: -(0.05 + Math.random() * 0.14),
+        size: 1.3 + Math.random() * 2.2,
+        alpha: 0.10 + Math.random() * 0.22,
+        phase: Math.random() * Math.PI * 2,
+      });
     }
 
     let raf = 0;
@@ -339,48 +433,18 @@ export const RhodesLivingStage: React.FC<RhodesLivingStageProps> = ({
       ctx.clearRect(0, 0, width, height);
 
       for (const p of particles) {
-        if (weather === 'rain') {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.y > height + 30) {
-            p.y = -30;
-            p.x = Math.random() * width * 0.45;
-          }
-          ctx.strokeStyle = `rgba(186, 224, 255, ${p.alpha})`;
-          ctx.lineWidth = 1.0;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p.x + p.vx * 1.2, p.y + p.size);
-          ctx.stroke();
-        } else if (weather === 'snow') {
-          p.x += p.vx + Math.sin(time * 0.8 + p.phase) * 0.35;
-          p.y += p.vy;
-          if (p.y > height + 12) {
-            p.y = -12;
-            p.x = Math.random() * width;
-          }
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 1.7);
-          grad.addColorStop(0, `rgba(255, 255, 255, ${p.alpha})`);
-          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * 1.7, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          p.x += p.vx + Math.sin(time * 0.5 + p.phase) * 0.18;
-          p.y += p.vy;
-          if (p.y < -15) p.y = height + 15;
-          if (p.x > width + 15) p.x = -15;
-          const pulse = 0.6 + 0.4 * Math.sin(time * 1.4 + p.phase);
-          const color = weather === 'sunbeams' ? '255, 232, 175' : '226, 236, 255';
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2.0);
-          grad.addColorStop(0, `rgba(${color}, ${p.alpha * pulse})`);
-          grad.addColorStop(1, `rgba(${color}, 0)`);
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * 2.0, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        p.x += p.vx + Math.sin(time * 0.45 + p.phase) * 0.15;
+        p.y += p.vy;
+        if (p.y < -15) p.y = height + 15;
+        if (p.x > width + 15) p.x = -15;
+        const pulse = 0.55 + 0.45 * Math.sin(time * 1.2 + p.phase);
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2.0);
+        grad.addColorStop(0, `rgba(255, 236, 185, ${p.alpha * pulse})`);
+        grad.addColorStop(1, 'rgba(255, 236, 185, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 2.0, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       const bursts = sparklesRef.current;
@@ -494,6 +558,23 @@ export const RhodesLivingStage: React.FC<RhodesLivingStageProps> = ({
 
             {/* Soft coherent sunlight grading locked to room */}
             <div className="dorm-world-grading" style={{ background: scenery.overlayGradient }} />
+
+            {/* Physically Accurate WINDOW-ONLY Outside Rain / Snow (strictly clipped to left glass panes — NEVER indoors!) */}
+            {(scenery.id === 'penguin_bar' || scenery.id === 'kjerag_cabin') && (
+              <canvas
+                ref={windowCanvasRef}
+                className={`dorm-window-weather ${
+                  scenery.id === 'penguin_bar' ? 'dorm-window-rain' : 'dorm-window-snow'
+                }`}
+                aria-hidden="true"
+              />
+            )}
+
+            {/* Cozy breathing brick fireplace glow inside Kjerag cabin */}
+            {scenery.id === 'kjerag_cabin' && <div className="dorm-hearth-flicker" aria-hidden="true" />}
+
+            {/* Soft warm angled sunlight shafts streaming inward from sunlit windows */}
+            {scenery.weather === 'sunbeams' && <div className="dorm-window-sunbeams" aria-hidden="true" />}
 
             {/* Layer 2 (z=2): Grounded Study Chair planted physically on the wooden floor */}
             <StudyChairBack accentColor={operator.accentColor} isFocusing={isFocusingNow} />

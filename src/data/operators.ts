@@ -226,7 +226,7 @@ export const OPERATORS: OperatorProfile[] = [
         title: '第二话 · 蓝缎带与第十枚指环',
         subtitle: 'EPISODE 02 // WEIGHT OF THE RINGS',
         requiredBondLevel: 2,
-        sceneryId: 'cozy_canteen',
+        sceneryId: 'cozy_dorm',
         summary: '雨夜的龙门灯火迷离。休息间隙，阿米娅摩挲着指尖微亮的抑制指环，第一次卸下“领袖”的盔甲倾诉心事。',
         lines: [
           {
@@ -932,7 +932,7 @@ export const OPERATORS: OperatorProfile[] = [
     secondaryColor: '#059669',
     avatar: '/assets/operators/kaltsit_avatar.png',
     defaultSkinId: 'kaltsit-boc',
-    defaultSceneryId: 'kjerag_cabin',
+    defaultSceneryId: 'cozy_manor_study',
     live2d: {
       basePath: '/assets/spine/live2d/kaltsit',
       title: '斗争血脉·残余 · 官方 Live2D',
@@ -1163,7 +1163,7 @@ export const OPERATORS: OperatorProfile[] = [
     secondaryColor: '#e11d48',
     avatar: '/assets/operators/exusiai_avatar.png',
     defaultSkinId: 'exusiai-midnight',
-    defaultSceneryId: 'penguin_bar',
+    defaultSceneryId: 'ri_deck_sunset',
     live2d: {
       basePath: '/assets/spine/live2d/exusiai',
       title: '新约能天使 · 官方 Live2D',
@@ -1326,7 +1326,7 @@ export const OPERATORS: OperatorProfile[] = [
         title: '第二话 · 光环下的安静片刻',
         subtitle: 'EPISODE 02 // QUIET HALO',
         requiredBondLevel: 2,
-        sceneryId: 'cozy_town_sun',
+        sceneryId: 'cozy_courtyard',
         summary: '雨夜高楼外霓虹闪烁，向来风风火火的能天使难得安静下来，分享了属于萨科塔的温柔心事。',
         lines: [
           { speaker: 'narrator', text: '窗外雨丝绵密，能天使托着下巴望向街灯，头顶的光环在雨雾映衬下显得格外柔和。', artVariant: 'base' },
@@ -1411,7 +1411,7 @@ export const OPERATORS: OperatorProfile[] = [
     secondaryColor: '#0d9488',
     avatar: '/assets/operators/muelsyse_avatar.png',
     defaultSkinId: 'muelsyse-boc',
-    defaultSceneryId: 'cozy_dorm',
+    defaultSceneryId: 'cozy_courtyard',
     live2d: {
       basePath: '/assets/spine/live2d/muelsyse',
       title: '斗争血脉·新枝 · 官方 Live2D',

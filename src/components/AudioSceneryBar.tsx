@@ -195,9 +195,9 @@ export const AudioSceneryBar: React.FC<AudioSceneryBarProps> = ({
         <div className="scenery-popover ak-popover-panel">
           <div className="ak-popover-header">
             <div>
-              <div style={{ fontSize: 13.5, fontWeight: 700, color: '#11141a' }}>罗德岛宿舍 & 泰拉风景切换</div>
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: '#11141a' }}>罗德岛高清长景书房切换</div>
               <div className="font-mono" style={{ fontSize: 9.5, color: '#475569' }}>
-                前 3 项为专属横版长景宿舍 · 支持干员下椅漫步与镜头平移
+                全部 6 间高清室内书房 · 统一透视比例与窗外真实动态天气
               </div>
             </div>
             <button className="ak-micro-btn" onClick={() => setOpenPopover('none')}>
@@ -206,9 +206,8 @@ export const AudioSceneryBar: React.FC<AudioSceneryBarProps> = ({
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, padding: 14 }}>
-            {SCENERIES.map((sc, idx) => {
+            {SCENERIES.map((sc) => {
               const active = sc.id === currentScenery.id;
-              const isPanoramicDorm = idx < 3;
               return (
                 <button
                   key={sc.id}
@@ -231,26 +230,24 @@ export const AudioSceneryBar: React.FC<AudioSceneryBarProps> = ({
                       width: '100%',
                       height: '100%',
                       objectFit: 'cover',
-                      filter: active ? 'brightness(0.92)' : 'brightness(0.68)',
+                      filter: active ? 'brightness(0.92)' : 'brightness(0.74)',
                     }}
                   />
-                  {isPanoramicDorm && (
-                    <span
-                      className="font-mono"
-                      style={{
-                        position: 'absolute',
-                        top: 5,
-                        right: 5,
-                        fontSize: 9,
-                        padding: '1px 5px',
-                        background: '#f4f6f9',
-                        color: '#11141a',
-                        fontWeight: 700,
-                      }}
-                    >
-                      长景宿舍
-                    </span>
-                  )}
+                  <span
+                    className="font-mono"
+                    style={{
+                      position: 'absolute',
+                      top: 5,
+                      right: 5,
+                      fontSize: 9,
+                      padding: '1px 5px',
+                      background: active ? accentColor : 'rgba(244,246,249,0.92)',
+                      color: '#11141a',
+                      fontWeight: 700,
+                    }}
+                  >
+                    {active ? '当前房间' : '高清长景'}
+                  </span>
                   <div
                     style={{
                       position: 'absolute',

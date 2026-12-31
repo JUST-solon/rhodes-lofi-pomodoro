@@ -184,6 +184,72 @@ textarea {
   pointer-events: none;
 }
 
+/* Window-Only Outside Weather (moves 1:1 with the panoramic room, strictly clipped to window glass — NEVER indoors!) */
+.dorm-window-weather {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 520px;
+  height: 860px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Rain streaks strictly clipped to the left panoramic city glass window of dorm_rainy_cafe.jpg */
+.dorm-window-rain {
+  clip-path: polygon(0% 3%, 93% 28.5%, 93% 84.3%, 0% 96%);
+}
+
+/* Falling snowflakes strictly clipped to the left pine timber window of dorm_kjerag_hearth.jpg */
+.dorm-window-snow {
+  clip-path: polygon(12.5% 24%, 57.3% 30.5%, 57.3% 78.8%, 12.5% 84.3%);
+}
+
+/* Cozy warm hearth firelight breathing subtly from the Kjerag cabin brick fireplace */
+.dorm-hearth-flicker {
+  position: absolute;
+  left: 17.5%;
+  bottom: 18%;
+  width: 24%;
+  height: 30%;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 42% 55%, rgba(255, 166, 62, 0.24) 0%, rgba(251, 113, 36, 0.08) 48%, transparent 74%);
+  filter: blur(22px);
+  pointer-events: none;
+  animation: hearthFlicker 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes hearthFlicker {
+  0% { opacity: 0.65; transform: scale(0.96); }
+  50% { opacity: 0.98; transform: scale(1.03); }
+  100% { opacity: 0.78; transform: scale(0.99); }
+}
+
+/* Soft natural window sunlight beams streaming diagonally inward across sunlit rooms */
+.dorm-window-sunbeams {
+  position: absolute;
+  left: 0;
+  top: 8%;
+  width: 58%;
+  height: 82%;
+  z-index: 1;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 240, 196, 0.14) 0%,
+    rgba(255, 232, 175, 0.06) 36%,
+    transparent 68%
+  );
+  filter: blur(24px);
+  pointer-events: none;
+  animation: sunbeamBreathe 9s ease-in-out infinite alternate;
+}
+
+@keyframes sunbeamBreathe {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
 @keyframes stageFadeIn {
   from { opacity: 0.35; }
   to { opacity: 1; }

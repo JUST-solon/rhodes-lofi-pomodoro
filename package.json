@@ -1,7 +1,7 @@
 {
   "name": "rhodes-lofi-pomodoro",
   "private": true,
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "罗德岛闲暇时光：与你共享 Lo-Fi 故事 — 明日方舟主题伴学番茄钟桌面程序",
   "author": "JUST-solon",
   "type": "module",

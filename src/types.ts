@@ -16,12 +16,10 @@ export type ExpressionMood = 'neutral' | 'focus' | 'happy' | 'shy' | 'sleepy' | 
 
 export type SceneryId =
   | 'cozy_dorm'
-  | 'cozy_canteen'
-  | 'cozy_courtyard'
-  | 'cozy_town_sun'
-  | 'cozy_manor_study'
   | 'penguin_bar'
   | 'kjerag_cabin'
+  | 'cozy_courtyard'
+  | 'cozy_manor_study'
   | 'ri_deck_sunset';
 
 export type WeatherEffect = 'sunbeams' | 'rain' | 'snow' | 'embers' | 'dust';
