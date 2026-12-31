@@ -130,7 +130,7 @@ export const OFFICIAL_VOICES: Record<OperatorId, OperatorVoicePack> = {
     "lines": {
       "CN_001": {
         "title": "任命助理",
-        "text": "Dr.{@nickname}，请坐。别紧张，我只是来查看你的身体状况。如果有任何异常，请务必详实报告给我。有什么意义？对罗德岛暂且不提，对我，则是有着相当重要的意义。"
+        "text": "博士，请坐。别紧张，我只是来查看你的身体状况。如果有任何异常，请务必详实报告给我。有什么意义？对罗德岛暂且不提，对我，则是有着相当重要的意义。"
       },
       "CN_042": {
         "title": "问候",

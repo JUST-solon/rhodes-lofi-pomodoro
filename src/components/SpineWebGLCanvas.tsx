@@ -70,11 +70,11 @@ const DORM_WORLD_CAM_Y = 501;
 const SPINE_TO_WORLD_PX = 1134 / DORM_WORLD_SPINE_H; // 0.572727 px per Spine unit
 
 const CHAIR_SEAT_X = 0;
-const CHAIR_SEAT_Y = 96; // Seats all 6 operators waist-up cleanly above the desk tabletop & book/blueprint!
-const CHAIR_SCOOT_Y = 72; // Mid-height while scooting sideways off chair cushion before hopping down
-const DESK_EXIT_X = 445; // +255px right of center (safely clears desk half-width of 220px!)
-const DESK_SIDE_FLOOR_X = 495; // +283px standing comfortably beside the study desk on front floor
-const SLEEP_MAT_X = 560; // +320px cozy floor rest mat right beside the desk
+const CHAIR_SEAT_Y = 160; // Frames all 6 operators' full face, chin & hands cleanly above the luxury tome & blueprint!
+const CHAIR_SCOOT_Y = 115; // Mid-height while scooting sideways off chair cushion before stepping down
+const DESK_EXIT_X = 480; // +275px right of center (safely clears 490px luxury desk half-width!)
+const DESK_SIDE_FLOOR_X = 530; // +304px standing comfortably beside the luxury desk on front floor
+const SLEEP_MAT_X = 595; // +340px cozy floor rest mat right beside the desk
 const WALK_FLOOR_Y = -195; // boots firmly grounded at bottom: 168px on the front wooden floor!
 const ROOM_MIN_X = -1260; // -722px left sunlit balcony / fireplace zone
 const ROOM_MAX_X = 1260; // +722px right sofa / espresso bar / tall bookcase zone
